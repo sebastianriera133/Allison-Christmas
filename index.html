@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Navidad, Allison</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ color:#fff8e8;
+ background:radial-gradient(circle at top,#245b43,#09291e 70%);
+ min-height:100vh;
+ overflow-x:hidden;
+}
+.page{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:35px 20px;
+ position:relative;
+}
+.panel{
+ width:min(600px,100%);
+ text-align:center;
+ padding:45px 25px;
+ border:1px solid #c8a75b;
+ border-radius:22px;
+ background:rgba(7,35,25,.86);
+ box-shadow:0 15px 60px #0007;
+ position:relative;
+ z-index:2;
+}
+.eyebrow{color:#e4c77e;letter-spacing:4px;font-size:12px}
+h1{font-size:clamp(38px,9vw,65px);margin:20px 0 10px}
+h2{font-size:clamp(27px,7vw,42px);color:#e9c879;margin:15px 0 35px}
+.question{font-size:20px;line-height:1.5;margin:25px 0}
+button{
+ border:0;border-radius:30px;padding:14px 27px;
+ font-size:16px;font-weight:bold;cursor:pointer;
+ transition:transform .25s,background .25s;
+}
+#yes{background:#31965b;color:white}
+#no{background:#b52c36;color:white;margin:10px}
+.buttons{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px}
+#noMessage{min-height:35px;color:#f3c7c7;font-size:17px;margin-top:20px}
+.hidden{display:none}
+.letter{
+ font-family:Georgia,serif;
+ text-align:left;
+ font-size:19px;
+ line-height:1.8;
+ white-space:pre-line;
+}
+.letter h2{text-align:center}
+.gold{color:#e8c77c}
+.falling{
+ position:fixed;top:-160px;z-index:1;pointer-events:none;
+ width:90px;height:130px;object-fit:contain;
+ animation:fall linear forwards;
+ filter:drop-shadow(0 5px 5px #0006);
+}
+@keyframes fall{
+ 0%{transform:translateY(-150px) rotate(0deg)}
+ 100%{transform:translateY(120vh) rotate(360deg)}
+}
+.snow{
+ position:fixed;inset:0;pointer-events:none;z-index:3;
+ background-image:radial-gradient(white 1px,transparent 1.5px);
+ background-size:45px 45px;
+ opacity:.22;
+ animation:snow 10s linear infinite;
+}
+@keyframes snow{to{background-position:0 300px}}
+.footer{color:#d9cba8;font-size:14px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="snow"></div>
+
+<section class="page" id="first">
+ <main class="panel">
+  <div class="eyebrow">A VERY SPECIAL CHRISTMAS</div>
+  <h1>Holla AllisonTonta</h1>
+  <h2>Feliz NAVIDAAD</h2>
+  <p class="question">¿Queres seguir leyendo o vas a indielandia?</p>
+  <div class="buttons">
+   <button id="yes" onclick="continuePage()">SEGUIR</button>
+   <button id="no" onclick="nope()">AY ÑO SHEBAS</button>
+  </div>
+  <p id="noMessage"></p>
+  <div class="footer">HECHO CON CARIÑO Y UN POQUITO DE MOLESTIA</div>
+ </main>
+</section>
+
+<section class="page hidden" id="second">
+ <main class="panel">
+  <div class="eyebrow">MERRY CHRISTMAS, RAKA</div>
+  <h2>Para Allison</h2>
+  <div class="letter">Eso de los arboles es muy naco asi que prefiero decirte algo diferente,
+
+gracias por haberme tenido siempre en cuenta sabiendo mis dificultades, por darme SIEMPRE jalon y jalarme las orejas cuando ocupa una avivada que otra,
+
+espero sigamos celebrando mas navidades y que la proxima yo ya tengo novia,
+
+<span class="gold">loviu raka tonta</span></div>
+  <p class="footer">Feliz Navidad, Allison.</p>
+ </main>
+</section>
+
+<script>
+let attempts=0;
+const messages=[
+ "AY ÑOOOO",
+ "Enserio le seguis dando que no Jaira?",
+ "Te crees bayron?",
+ "Ehsqueee shiempre shebas",
+ "DALE AL BOTON OMBE FOK"
+];
+function nope(){
+ const btn=document.getElementById("no");
+ document.getElementById("noMessage").textContent=messages[attempts%5];
+ attempts++;
+ btn.style.transform="scale("+Math.min(1+attempts*.22,2.5)+")";
+}
+function continuePage(){
+ document.getElementById("first").classList.add("hidden");
+ document.getElementById("second").classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+const pictures=["anime.png","meme.png","gym.png","juntos.png","doom.png"];
+function dropImage(){
+ const img=document.createElement("img");
+ img.src=pictures[Math.floor(Math.random()*pictures.length)];
+ img.className="falling";
+ img.style.left=Math.random()*90+"vw";
+ img.style.animationDuration=(7+Math.random()*7)+"s";
+ img.style.width=(65+Math.random()*65)+"px";
+ document.body.appendChild(img);
+ setTimeout(()=>img.remove(),15000);
+}
+setInterval(dropImage,1100);
+</script>
+</body>
+</html>
